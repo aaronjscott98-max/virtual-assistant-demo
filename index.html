@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Virtual Assistant Demo | VA Dundee</title>
     <meta name="description" content="Professional virtual assistant services in Dundee. Helping local small businesses with admin, diary management, and business support.">
     
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
@@ -13,17 +18,17 @@
 <body>
 
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Primary navigation">
             <div class="nav-container">
                 <div class="logo">VA <span>Dundee</span></div>
-                <button class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle Menu">
-                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                <button type="button" class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+                    <span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
                 </button>
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="tel:01382123456" class="nav-phone"><i class="fas fa-phone"></i> 01382 123456</a></li>
+                    <li><a href="tel:01382123456" class="nav-phone"><i class="fas fa-phone" aria-hidden="true"></i> 01382 123456</a></li>
                     <li><a href="#contact" class="nav-cta">Get Started</a></li>
                 </ul>
             </div>
@@ -31,16 +36,15 @@
 
         <section class="hero">
             <div class="hero-content">
-                <span class="badge">Your Local Dundee Partner</span>
-                <h1>Focus on your <span class="text-gradient">growth</span>, I’ll handle the rest.</h1>
+                <h1>Focus on your <span class="text-gradient">growth</span>, we’ll handle the rest.</h1>
                 <p>Premium virtual assistant services for Dundee’s entrepreneurs. Let’s reclaim your time and streamline your business.</p>
                 <div class="hero-actions">
-                    <button onclick="scrollToContact()" class="btn btn-primary">Book a Discovery Call</button>
+                    <button type="button" onclick="scrollToContact()" class="btn btn-primary">Book a Call</button>
                     <a href="#services" class="btn btn-secondary">Explore Services</a>
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Professional Virtual Assistant at work">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Professional virtual assistant at work">
             </div>
         </section>
     </header>
@@ -48,12 +52,12 @@
     <main id="main-content">
         <section class="trust-bar">
             <div class="container">
-                <p>Expertly managing your favorite tools</p>
+                <p>Expertly managing your favourite tools</p>
                 <div class="logo-grid">
-                    <span><i class="fa-brands fa-slack"></i> Slack</span>
-                    <span><i class="fas fa-calendar-alt"></i> Google</span>
-                    <span><i class="fas fa-tasks"></i> Trello</span>
-                    <span><i class="fas fa-file-invoice"></i> Xero</span>
+                    <span><i class="fa-brands fa-slack" aria-hidden="true"></i> Slack</span>
+                    <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> Google</span>
+                    <span><i class="fas fa-tasks" aria-hidden="true"></i> Trello</span>
+                    <span><i class="fas fa-file-invoice" aria-hidden="true"></i> Xero</span>
                 </div>
             </div>
         </section>
@@ -61,26 +65,26 @@
         <section class="section about" id="about">
             <div class="about-container">
                 <div class="about-image reveal">
-                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800" alt="VA Dundee Founder">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800" alt="VA Dundee team member" loading="lazy">
                     <div class="experience-badge">
                         <strong>5+ Years</strong>
                         <span>Experience</span>
                     </div>
                 </div>
                 <div class="about-text">
-                    <span class="badge">About Me</span>
+                    <p class="section-label">About Us</p>
                     <h2>Helping Tayside Businesses <span class="text-gradient">Thrive</span></h2>
-                    <p>I’m a Dundee-based Virtual Assistant dedicated to helping small business owners and freelancers reclaim their most valuable asset: <strong>Time.</strong></p>
+                    <p>We’re a Dundee-based Virtual Assistant team dedicated to helping small business owners and freelancers reclaim their most valuable asset: <strong>Time.</strong></p>
                     
                     <div class="why-local card">
-                        <h3><i class="fas fa-location-dot"></i> Why Local Matters</h3>
-                        <p>Based right here in Dundee, I understand the local landscape. Whether you need a partner in the same time zone or someone who knows the local business community, I provide a personal touch national agencies can't match.</p>
+                        <h3><i class="fas fa-location-dot" aria-hidden="true"></i> Why Local Matters</h3>
+                        <p>Based right here in Dundee, we understand the local landscape. Whether you need a team in the same time zone or people who know the local business community, we provide a personal touch national agencies can't match.</p>
                     </div>
 
                     <ul class="about-list">
-                        <li><i class="fas fa-check-circle"></i> Reliable & GDPR Compliant</li>
-                        <li><i class="fas fa-check-circle"></i> Experts in Microsoft 365 & Google Workspace</li>
-                        <li><i class="fas fa-check-circle"></i> Flexible support tailored to your workflow</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Reliable &amp; GDPR Compliant</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Experts in Microsoft 365 &amp; Google Workspace</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Flexible support tailored to your workflow</li>
                     </ul>
                 </div>
             </div>
@@ -90,17 +94,17 @@
             <h2 class="section-title">Expert Support</h2>
             <div class="service-grid">
                 <div class="service-card reveal">
-                    <i class="fas fa-envelope-open-text"></i>
-                    <h3>Inbox & Diary</h3>
+                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                    <h3>Inbox &amp; Diary</h3>
                     <p>Total email management and calendar coordination to keep you on track.</p>
                 </div>
                 <div class="service-card reveal">
-                    <i class="fas fa-file-invoice"></i>
-                    <h3>Lighthouse Admin</h3>
+                    <i class="fas fa-file-invoice" aria-hidden="true"></i>
+                    <h3>Admin &amp; Documentation</h3>
                     <p>Precise document formatting, data entry, and business organisation.</p>
                 </div>
                 <div class="service-card reveal">
-                    <i class="fas fa-users"></i>
+                    <i class="fas fa-users" aria-hidden="true"></i>
                     <h3>Client Support</h3>
                     <p>Professional onboarding and follow-ups for your valued customers.</p>
                 </div>
@@ -114,17 +118,20 @@
                     <h3>Ad-Hoc</h3>
                     <p class="price">£35<span>/hr</span></p>
                     <p>Pay as you go support for one-off tasks.</p>
+                    <a href="#contact" class="btn btn-outline price-cta" aria-label="Get Started with Ad-Hoc">Get Started</a>
                 </div>
                 <div class="price-card featured reveal">
                     <div class="popular-tag">Most Popular</div>
                     <h3>Retainer Lite</h3>
                     <p class="price">£320<span>/mo</span></p>
                     <p>10 hours of dedicated monthly priority support.</p>
+                    <a href="#contact" class="btn btn-primary price-cta" aria-label="Get Started with Retainer Lite">Get Started</a>
                 </div>
                 <div class="price-card reveal">
                     <h3>Retainer Pro</h3>
                     <p class="price">£600<span>/mo</span></p>
                     <p>20 hours of comprehensive business management.</p>
+                    <a href="#contact" class="btn btn-outline price-cta" aria-label="Get Started with Retainer Pro">Get Started</a>
                 </div>
             </div>
         </section>
@@ -132,14 +139,24 @@
         <section class="section faq" id="faq">
             <h2 class="section-title">Frequently Asked Questions</h2>
             <div class="faq-container">
-                <div class="faq-item reveal">
-                    <h3>How do we get started?</h3>
-                    <p>We start with a free discovery call. If we're a match, we sign an agreement and start within 48 hours.</p>
-                </div>
-                <div class="faq-item reveal">
-                    <h3>Is my data secure?</h3>
-                    <p>Yes. I am fully GDPR compliant and use professional password management for all client accounts.</p>
-                </div>
+                <details class="faq-item reveal">
+                    <summary>
+                        <span>How do we get started?</span>
+                        <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>We start with a free discovery call. If we're a match, we sign an agreement and start within 48 hours.</p>
+                    </div>
+                </details>
+                <details class="faq-item reveal">
+                    <summary>
+                        <span>Is my data secure?</span>
+                        <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes. We are fully GDPR compliant and use professional password management for all client accounts.</p>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -148,21 +165,34 @@
             <div class="contact-wrapper reveal">
                 <div class="contact-info">
                     <h3>Let's Chat</h3>
-                    <div class="info-item"><i class="fas fa-envelope"></i> <p>hello@vadundee.co.uk</p></div>
-                    <div class="info-item"><i class="fas fa-phone-alt"></i> <p>01382 123456</p></div>
-                    <div class="info-item"><i class="fas fa-map-marker-alt"></i> <p>Dundee, Scotland</p></div>
-                    <div class="info-item"><i class="fas fa-clock"></i> <p>Mon-Fri, 9am-5pm</p></div>
+                    <div class="info-item"><i class="fas fa-envelope" aria-hidden="true"></i> <p>hello@vadundee.co.uk</p></div>
+                    <div class="info-item"><i class="fas fa-phone-alt" aria-hidden="true"></i> <p>01382 123456</p></div>
+                    <div class="info-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <p>Dundee, Scotland</p></div>
+                    <div class="info-item"><i class="fas fa-clock" aria-hidden="true"></i> <p>Mon-Fri, 9am-5pm</p></div>
                 </div>
                 <div class="contact-form-container">
                     <form id="contactForm" class="modern-form">
-                        <input type="text" placeholder="Your Name" aria-label="Your Name" required>
-                        <input type="email" placeholder="Email Address" aria-label="Email Address" required>
-                        <input type="tel" placeholder="Phone Number (Optional)" aria-label="Phone Number">
-                        <textarea placeholder="How can I help you?" aria-label="Message content" required></textarea>
-                        <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <p class="form-note">Fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+                        <div class="form-group">
+                            <label for="contactName">Your Name <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input type="text" id="contactName" name="name" placeholder="e.g. Jamie Reid" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input type="email" id="contactEmail" name="email" placeholder="e.g. jamie@example.co.uk" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number (Optional)</label>
+                            <input type="tel" id="contactPhone" name="phone" placeholder="e.g. 01382 000000" autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">How can we help you? <span class="required-mark" aria-hidden="true">*</span></label>
+                            <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us a little about the tasks you'd like support with..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
                     </form>
-                    <div id="successMessage" class="form-feedback hidden">
-                        <i class="fas fa-check-circle"></i> <p>Message sent successfully!</p>
+                    <div id="successMessage" class="form-feedback hidden" role="status" aria-live="polite">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> <p>Message sent successfully!</p>
                     </div>
                 </div>
             </div>
@@ -171,10 +201,10 @@
 
     <footer>
         <div class="social-links">
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
         </div>
         <p>&copy; 2026 VA Dundee. Supporting businesses from Broughty Ferry to the West End.</p>
     </footer>
@@ -182,8 +212,8 @@
     <aside id="cookieBanner" class="cookie-banner" aria-label="Cookie Consent">
         <p>This demo uses cookies to ensure you get the best experience.</p>
         <div class="cookie-actions">
-            <button class="btn btn-primary" onclick="acceptCookies()">Accept</button>
-            <button class="btn btn-decline" onclick="hideBanner()">Decline</button>
+            <button type="button" class="btn btn-primary" onclick="acceptCookies()">Accept</button>
+            <button type="button" class="btn btn-decline" onclick="rejectCookies()">Decline</button>
         </div>
     </aside>
 

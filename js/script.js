@@ -10,23 +10,53 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.querySelector('.navbar');
     const hamburger = document.querySelector('.hamburger');
 
+    const closeMenu = () => {
+        if (!navLinks) return;
+        navLinks.classList.remove('open');
+        if (hamburger) {
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+    };
+
     // Toggle menu function
     window.toggleMenu = (btn) => {
+        if (!navLinks || !btn) return;
         const isOpen = navLinks.classList.toggle('open');
-        btn.classList.toggle('active');
-        btn.setAttribute('aria-expanded', isOpen);
+        btn.classList.toggle('active', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
     };
 
     // Close mobile menu when a link is clicked
     document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            if (hamburger) hamburger.classList.remove('active');
-        });
+        link.addEventListener('click', closeMenu);
+    });
+
+    // Close mobile menu on Escape key and return focus to toggle button
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+            closeMenu();
+            if (hamburger) hamburger.focus();
+        }
+    });
+
+    // Close mobile menu when clicking outside the navbar
+    document.addEventListener('click', (e) => {
+        if (navbar && navLinks && navLinks.classList.contains('open') && !navbar.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    // Reset menu state when crossing back to desktop width
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 968 && navLinks && navLinks.classList.contains('open')) {
+            closeMenu();
+        }
     });
 
     // Dynamic Navbar Background (changes color/size on scroll)
     window.addEventListener('scroll', () => {
+        if (!navbar) return;
         if (window.scrollY > 50) {
             navbar.style.background = 'rgba(15, 23, 42, 0.98)';
             navbar.style.padding = '0.7rem 0';
@@ -40,12 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- 2. Smooth Scrolling Logic ---
-    // Specifically for buttons like "Book a Discovery Call"
+    // Specifically for buttons like "Book a Call"
     window.scrollToContact = () => {
         const contactSection = document.getElementById('contact');
         if (!contactSection) return;
 
-        const navHeight = navbar.offsetHeight;
+        const navHeight = navbar ? navbar.offsetHeight : 0;
         const targetPosition = contactSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
 
         window.scrollTo({
@@ -85,20 +115,21 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             
-            const btn = contactForm.querySelector('button');
+            const btn = contactForm.querySelector('button[type="submit"]');
             const originalHTML = btn.innerHTML;
             
-            // Get form values (including phone field)
+            // Get form values by accessible field ID
             const formData = {
-                name: contactForm.querySelector('input[type="text"]').value,
-                email: contactForm.querySelector('input[type="email"]').value,
-                phone: contactForm.querySelector('input[type="tel"]').value || "Not provided",
-                message: contactForm.querySelector('textarea').value
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value || "Not provided",
+                message: document.getElementById('contactMessage').value
             };
 
             // UI Feedback: Show loading state
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.setAttribute('aria-busy', 'true');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
 
             // Simulate a network request
             setTimeout(() => {
@@ -114,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     contactForm.classList.remove('hidden');
                     contactForm.reset();
                     btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
                     btn.innerHTML = originalHTML;
                 }, 5000);
             }, 1500);
